@@ -102,6 +102,65 @@ footer {
     <div class="game">
       <div class="symbol">🎰</div>
       <h2>LUCKY SLOTS</h2>
+<div class="game">
+  <h2>🎰 LUCKY SLOTS 🎰</h2>
+  <p>Try your luck in our luxury slot lounge!</p>
+
+  <div id="reels" style="
+    background:#080808;
+    border:3px solid #d6ad50;
+    border-radius:12px;
+    padding:20px;
+    font-size:42px;
+    letter-spacing:8px;
+    margin:15px 0;">
+    💎 🍒 7️⃣
+  </div>
+
+  <h3 style="color:#e7bd59">
+    Points: <span id="points">100</span>
+  </h3>
+
+  <button onclick="spinSlots()">SPIN</button>
+  <p id="result">Ready to play?</p>
+  <p style="font-size:11px;color:#c9b98d">
+    Free entertainment points only. No wagering or cash prizes.
+  </p>
+</div>
+
+<script>
+let points = 100;
+const symbols = ["💎","🍒","7️⃣","🔔","⭐"];
+
+function spinSlots() {
+  if (points < 1) {
+    document.getElementById("result").textContent =
+      "Demo finished! Refresh to restart.";
+    return;
+  }
+
+  points--;
+  const reels = Array.from(
+    {length:3},
+    () => symbols[Math.floor(Math.random()*symbols.length)]
+  );
+
+  document.getElementById("reels").textContent =
+    reels.join(" ");
+
+  if (reels[0] === reels[1] && reels[1] === reels[2]) {
+    points += 10;
+    document.getElementById("result").textContent =
+      "JACKPOT! You earned 10 bonus points!";
+  } else {
+    document.getElementById("result").textContent =
+      "Nice spin! Try another round.";
+  }
+
+  document.getElementById("points").textContent = points;
+}
+</script>
+
       <p>Explore our colorful slot machine designs.</p>
       <button onclick="alert('Slots preview coming soon!')">EXPLORE</button>
     </div>
